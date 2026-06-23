@@ -1,0 +1,224 @@
+/* ---------- RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f5ff;
+    padding: 1.5rem;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    max-width: 420px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 20, 60, 0.12);
+    overflow: hidden;             /* keeps hero corners rounded */
+    transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 28px 60px rgba(0, 20, 60, 0.16);
+}
+
+/* ---------- HERO IMAGE (SVG) ---------- */
+.card__hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    line-height: 0;              /* removes extra spacing below SVG */
+}
+
+.card__hero svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- CARD BODY ---------- */
+.card__body {
+    padding: 2.5rem 2rem 2rem;
+    /* align-items: center; */
+}
+
+/* ---------- HEADER ---------- */
+.card__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b1b3a;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    text-align: center;
+    
+}
+
+.card__desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #5a6a7e;
+    margin-bottom: 2rem;
+}
+
+/* ---------- PLAN ROW ---------- */
+.plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8faff;
+    border-radius: 1.25rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    border: 1px solid #eef3fc;
+    transition: background 0.2s;
+}
+
+.plan__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.plan__label {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #0b1b3a;
+}
+
+.plan__price {
+    font-size: 0.95rem;
+    color: #5a6a7e;
+    font-weight: 450;
+}
+
+.plan__change {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2a6bff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+}
+
+.plan__change:hover {
+    background: #eaf1ff;
+    color: #1a4fc9;
+}
+
+.plan__change:focus-visible {
+    outline: 2px solid #2a6bff;
+    outline-offset: 2px;
+}
+
+/* ---------- PAYMENT BUTTON ---------- */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #2a6bff;
+    border: none;
+    border-radius: 1.75rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 8px 20px rgba(42, 107, 255, 0.30);
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 1.25rem;
+}
+
+.btn-primary:hover {
+    background: #1a4fc9;
+    box-shadow: 0 10px 26px rgba(42, 107, 255, 0.40);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+    outline: 2px solid #0b1b3a;
+    outline-offset: 2px;
+}
+
+/* ---------- CANCEL LINK ---------- */
+.cancel {
+    display: block;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #7a8a9e;
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    transition: color 0.2s, background 0.2s;
+}
+
+.cancel:hover {
+    color: #1a2a4a;
+    background: #f5f8ff;
+}
+
+.cancel:focus-visible {
+    outline: 2px solid #2a6bff;
+    outline-offset: 2px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+    .card__body {
+        padding: 1.75rem 1.25rem 1.5rem;
+    }
+
+    .card__title {
+        font-size: 1.5rem;
+    }
+
+    .plan {
+        padding: 0.875rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .plan__change {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.4rem;
+    }
+
+    .btn-primary {
+        font-size: 0.95rem;
+        padding: 0.8rem;
+    }
+
+    .card__hero svg {
+        height: 120px; /* slightly smaller on mobile */
+    }
+}
+
+@media (max-width: 360px) {
+    .card__desc {
+        font-size: 0.85rem;
+    }
+
+    .plan__label {
+        font-size: 0.9rem;
+    }
+
+    .plan__price {
+        font-size: 0.85rem;
+    }
+}
